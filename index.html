@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>CPU Scheduling Simulator</h1>
+    </header>
+
+    <main>
+        <section class="controls">
+            <div class="algorithm-select">
+                <label for="algorithm">Scheduling Algorithm:</label>
+                <select id="algorithm">
+                    <option value="fcfs">First Come First Serve (FCFS)</option>
+                    <option value="sjf">Shortest Job First (SJF)</option>
+                    <option value="priority">Priority Scheduling</option>
+                    <option value="rr">Round Robin</option>
+                </select>
+            </div>
+            <div id="quantum-container" class="hidden">
+                <label for="quantum">Time Quantum:</label>
+                <input type="number" id="quantum" min="1" />
+            </div>
+        </section>
+
+        <section class="process-input">
+            <h2>Add Process</h2>
+            <table id="process-table">
+                <thead>
+                    <tr>
+                        <th>PID</th>
+                        <th>Arrival Time</th>
+                        <th>Burst Time</th>
+                        <th>Priority</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button id="add-process">Add Process</button>
+        </section>
+
+        <section class="results">
+            <button id="calculate">Calculate</button>
+            <button id="reset">Reset</button>
+            <div id="metrics" class="hidden">
+                <p>Average Waiting Time: <span id="avg-wt">0</span></p>
+                <p>Average Turnaround Time: <span id="avg-tt">0</span></p>
+            </div>
+
+            <table id="output-table" class="hidden">
+                <thead>
+                    <tr>
+                        <th>PID</th>
+                        <th>Arrival</th>
+                        <th>Burst</th>
+                        <th>Priority</th>
+                        <th>Completion</th>
+                        <th>Turnaround</th>
+                        <th>Waiting</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="gantt-container" class="gantt hidden">
+                <!-- Gantt chart bars inserted dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
